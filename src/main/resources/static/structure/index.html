@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booklio - Descoperă cărțile tale preferate</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components/navbar.css">
+    <link rel="stylesheet" href="../css/components/footer.css">
+    <link rel="stylesheet" href="../css/pages/home.css">
+</head>
+<body>
+<!--navbar section-->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <h2>📚 Booklio</h2>
+        </a>
+
+        <div class="nav-menu">
+            <a href="books.html" class="nav-link">Cărți</a>
+            <a href="sell.html" class="nav-link">Vinde</a>
+
+            <div class="nav-auth" id="navAuth">
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-btn">Înregistrare</a>
+            </div>
+
+            <div class="nav-user" id="navUser" style="display: none;">
+                <span class="user-name" id="userName"></span>
+                <a href="profile.html" class="nav-link">Profil</a>
+                <button class="nav-btn" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!--hero section-->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Descoperă cărțile tale preferate</h1>
+        <p>Platforma ta pentru cumpărarea și vânzarea cărților la prețuri accesibile. Găsește comorile literare sau oferă altora șansa să le descopere.</p>
+
+        <div class="hero-search">
+            <input type="text" id="searchInput" placeholder="Caută după titlu, autor, ISBN...">
+            <button class="search-btn" onclick="searchBooks()">Caută</button>
+        </div>
+
+        <div class="hero-actions">
+            <a href="books.html" class="btn-primary">Explorează cărțile</a>
+            <a href="sell.html" class="btn-secondary">Vinde o carte</a>
+        </div>
+    </div>
+</section>
+
+<!--carti recomandate-->
+<section class="featured-section">
+    <div class="container">
+        <h2>Cărți recomandate</h2>
+        <div class="books-grid" id="featuredBooks">
+            <!--incarcare carti din js-->
+            <div class="loading">Se încarcă cărțile...</div>
+        </div>
+    </div>
+</section>
+
+<!--stats section-->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>1000+</h3>
+                <p>Cărți disponibile</p>
+            </div>
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Utilizatori înregistrați</p>
+            </div>
+            <div class="stat-item">
+                <h3>200+</h3>
+                <p>Tranzacții finalizate</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--footer section-->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Booklio</h3>
+                <p>Platforma ta pentru cărți second-hand</p>
+            </div>
+            <div class="footer-section">
+                <h4>Legături rapide</h4>
+                <a href="books.html">Toate cărțile</a>
+                <a href="sell.html">Vinde o carte</a>
+                <a href="login.html">Contul meu</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>booklio_info@gmail.com</p>
+                <p>+40 712 345 678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Booklio. Toate drepturile rezervate.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="../js/services/api.service.js"></script>
+<script src="../js/utils/storage.js"></script>
+<script src="../js/components/navbar.js"></script>
+<script src="../js/pages/home.js"></script>
+</body>
+</html>
