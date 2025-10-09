@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cărți - Booklio</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components/navbar.css">
+    <link rel="stylesheet" href="../css/components/footer.css">
+    <link rel="stylesheet" href="../css/pages/books.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <h2>📚 Booklio</h2>
+        </a>
+
+        <div class="nav-menu">
+            <a href="books.html" class="nav-link active">Cărți</a>
+            <a href="sell.html" class="nav-link">Vinde</a>
+
+            <div class="nav-auth" id="navAuth">
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-btn">Înregistrare</a>
+            </div>
+
+            <div class="nav-user" id="navUser" style="display: none;">
+                <span class="user-name" id="userName"></span>
+                <a href="profile.html" class="nav-link">Profil</a>
+                <div class="cart-icon">
+                    <a href="cart.html" class="nav-link">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </div>
+                <button class="nav-btn" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="books-page">
+    <!-- Hero Section -->
+    <section class="books-hero">
+        <div class="container">
+            <h1>Descoperă Comorile Literare</h1>
+            <p>Găsește cărți second-hand în stare perfectă la prețuri accesibile</p>
+
+            <!-- Search Bar -->
+            <div class="search-section">
+                <div class="search-bar">
+                    <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Caută după titlu, autor, editor..."
+                    >
+                    <button class="search-btn" id="searchBtn">
+                        <span>🔍</span> Caută
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-toggle" id="filtersToggle">
+                    <span>🎛️ Filtre</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Panel -->
+    <section class="filters-panel" id="filtersPanel">
+        <div class="container">
+            <div class="filters-grid">
+                <!-- Price Filter -->
+                <div class="filter-group">
+                    <!--<label for="priceRange">Preț (RON)</label>-->
+                    <div class="price-inputs">
+                        <input type="number" id="minPrice" placeholder="Min" min="0">
+                        <span>-</span>
+                        <input type="number" id="maxPrice" placeholder="Max" min="0">
+                    </div>
+                </div>
+
+                <!-- Condition Filter -->
+                <div class="filter-group">
+                    <label for="condition">Stare</label>
+                    <select id="condition">
+                        <option value="">Toate stările</option>
+                        <option value="Nouă">Nouă</option>
+                        <option value="Foarte bună">Foarte bună</option>
+                        <option value="Bună">Bună</option>
+                        <option value="Acceptabilă">Acceptabilă</option>
+                    </select>
+                </div>
+
+                <!-- Sort Options -->
+                <div class="filter-group">
+                    <label for="sortBy">Sortează după</label>
+                    <select id="sortBy">
+                        <option value="newest">Cele mai noi</option>
+                        <option value="oldest">Cele mai vechi</option>
+                        <option value="price-low">Preț crescător</option>
+                        <option value="price-high">Preț descrescător</option>
+                        <option value="title">Titlu (A-Z)</option>
+                    </select>
+                </div>
+
+                <!-- Clear Filters -->
+                <div class="filter-actions">
+                    <button class="btn-secondary" id="clearFilters">Șterge filtre</button>
+                    <button class="btn-primary" id="applyFilters">Aplică filtre</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section class="books-section">
+        <div class="container">
+            <!-- Results Header -->
+            <div class="results-header">
+                <h2 id="resultsCount">Se încarcă cărți...</h2>
+                <div class="view-options">
+                    <button class="view-btn active" data-view="grid">⏹️ Grid</button>
+                    <button class="view-btn" data-view="list">📄 Listă</button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="loading-spinner"></div>
+                <p>Se încarcă cărțile...</p>
+            </div>
+
+            <!-- Books Grid/List -->
+            <div class="books-container" id="booksContainer">
+                <div class="books-grid" id="booksGrid">
+                    <!-- Cărțile vor fi încărcate aici din JavaScript -->
+                </div>
+            </div>
+
+            <!-- No Results -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <div class="no-results-content">
+                    <h3>🤔 Nu s-au găsit cărți</h3>
+                    <p>Încearcă să modifici filtrele sau termenii de căutare</p>
+                    <button class="btn-primary" id="resetSearch">Resetează căutarea</button>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-section" id="loadMoreSection" style="display: none;">
+                <button class="btn-secondary" id="loadMoreBtn">Încarcă mai multe cărți</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Quick View Modal -->
+<div id="quickViewModal" class="modal">
+    <div class="modal-content quick-view-content">
+        <button class="modal-close">&times;</button>
+        <div class="quick-view-body" id="quickViewBody">
+            <!--add content from js -->
+        </div>
+    </div>
+</div>
+
+<!-- Add to Cart Success Modal -->
+<div id="cartSuccessModal" class="modal">
+    <div class="modal-content cart-success-content">
+        <div class="success-icon">✅</div>
+        <h3>Produs adăugat în coș!</h3>
+        <p>Cartea a fost adăugată cu succes în coșul tău.</p>
+        <div class="modal-actions">
+            <button class="btn-secondary" id="continueShopping">Continuă cumpărăturile</button>
+            <a href="cart.html" class="btn-primary">Vezi coșul</a>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Booklio</h3>
+                <p>Platforma ta pentru cărți second-hand</p>
+            </div>
+            <div class="footer-section">
+                <h4>Legături rapide</h4>
+                <a href="books.html">Toate cărțile</a>
+                <a href="sell.html">Vinde o carte</a>
+                <a href="login.html">Contul meu</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>booklio_info@gmail.com</p>
+                <p>+40 712 345 678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Booklio. Toate drepturile rezervate.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script src="../js/services/api.service.js"></script>
+<script src="../js/utils/storage.js"></script>
+<script src="../js/components/navbar.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/cart.js"></script>
+<script src="../js/pages/books.js"></script>
+</body>
+</html>
