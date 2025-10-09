@@ -1,4 +1,3 @@
-
 class AuthPage {
     constructor() {
         this.apiService = new ApiService();
@@ -16,12 +15,14 @@ class AuthPage {
             loginForm.addEventListener('submit', (e) => this.handleLogin(e));
         }
 
-        // Real-time validation
+        // Real-time validation using Validation class
         const usernameInput = document.getElementById('username');
         const passwordInput = document.getElementById('password');
 
         usernameInput?.addEventListener('input', () => this.validateField('username'));
         passwordInput?.addEventListener('input', () => this.validateField('password'));
+        usernameInput?.addEventListener('blur', () => this.validateField('username'));
+        passwordInput?.addEventListener('blur', () => this.validateField('password'));
     }
 
     checkExistingAuth() {
@@ -38,33 +39,28 @@ class AuthPage {
 
         if (!field) return true;
 
-        let isValid = true;
-        let errorMessage = '';
+        let validationResult;
 
         switch (fieldName) {
             case 'username':
-                if (field.value.trim().length < 3) {
-                    isValid = false;
-                    errorMessage = 'Numele de utilizator trebuie să aibă minim 3 caractere';
-                }
+                validationResult = Validation.validateUsername(field.value.trim());
                 break;
             case 'password':
-                if (field.value.length < 6) {
-                    isValid = false;
-                    errorMessage = 'Parola trebuie să aibă minim 6 caractere';
-                }
+                validationResult = Validation.validatePassword(field.value);
                 break;
+            default:
+                return true;
         }
 
-        if (isValid) {
+        if (validationResult.isValid) {
             field.classList.remove('error');
             errorElement.textContent = '';
+            return true;
         } else {
             field.classList.add('error');
-            errorElement.textContent = errorMessage;
+            errorElement.textContent = validationResult.message;
+            return false;
         }
-
-        return isValid;
     }
 
     validateForm() {
@@ -83,10 +79,12 @@ class AuthPage {
         }
 
         const loginBtn = document.getElementById('loginBtn');
-        const formData = {
+
+        // Sanitize input data
+        const formData = Validation.sanitizeFormData({
             username: document.getElementById('username').value.trim(),
             password: document.getElementById('password').value
-        };
+        });
 
         try {
             // Show loading state
@@ -114,6 +112,8 @@ class AuthPage {
                 errorMessage = 'Nume de utilizator sau parolă incorectă';
             } else if (error.message.includes('Network')) {
                 errorMessage = 'Eroare de conexiune. Verifică internetul.';
+            } else if (error.message.includes('404')) {
+                errorMessage = 'Utilizatorul nu există';
             }
 
             this.showNotification(errorMessage, 'error');
@@ -126,7 +126,31 @@ class AuthPage {
     }
 
     showNotification(message, type = 'info') {
-        alert(`${type.toUpperCase()}: ${message}`);
+        if (window.NotificationSystem) {
+            window.NotificationSystem.show(message, type);
+        } else {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 1000;
+                background: ${type === 'success' ? 'var(--success-color)' :
+                type === 'error' ? 'var(--error-color)' : 'var(--primary-color)'};
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
     }
 }
 
