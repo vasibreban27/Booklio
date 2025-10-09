@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Booklio</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components/navbar.css">
+    <link rel="stylesheet" href="../css/components/footer.css">
+    <link rel="stylesheet" href="../css/pages/auth.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <h2>📚 Booklio</h2>
+        </a>
+
+        <div class="nav-menu">
+            <a href="books.html" class="nav-link">Cărți</a>
+            <a href="sell.html" class="nav-link">Vinde</a>
+            <a href="register.html" class="nav-btn">Înregistrare</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Login Section -->
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Bine ai revenit!</h1>
+                <p>Conectează-te în contul tău Booklio</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="username">Nume utilizator</label>
+                    <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            required
+                            placeholder="Introdu numele tău de utilizator"
+                    >
+                    <span class="error-message" id="usernameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Parolă</label>
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            placeholder="Introdu parola ta"
+                    >
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <button type="submit" class="auth-btn" id="loginBtn">
+                    <span class="btn-text">Conectează-te</span>
+                    <span class="btn-loading" style="display: none;">Se conectează...</span>
+                </button>
+
+                <div class="auth-divider">
+                    <span>sau</span>
+                </div>
+
+                <div class="auth-footer">
+                    <p>Nu ai un cont? <a href="register.html" class="auth-link">Creează-ți unul acum</a></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="auth-features">
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Cont securizat</h3>
+                <p>Datele tale sunt protejate cu cele mai bune practici de securitate</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Acces rapid</h3>
+                <p>Conectează-te instant și continuă de unde ai rămas</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Istoric personal</h3>
+                <p>Vezi comenzile tale și cărțile preferate</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Booklio</h3>
+                <p>Platforma ta pentru cărți second-hand</p>
+            </div>
+            <div class="footer-section">
+                <h4>Legături rapide</h4>
+                <a href="books.html">Toate cărțile</a>
+                <a href="sell.html">Vinde o carte</a>
+                <a href="login.html">Contul meu</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>email@booklio.ro</p>
+                <p>+40 712 345 678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Booklio. Toate drepturile rezervate.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script src="js/services/api.service.js"></script>
+<script src="js/utils/storage.js"></script>
+<script src="js/utils/validation.js"></script>
+<script src="js/components/notification.js"></script>
+<script src="js/pages/auth.js"></script>
+</body>
+</html>
