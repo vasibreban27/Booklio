@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Înregistrare - Booklio</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components/navbar.css">
+    <link rel="stylesheet" href="../css/components/footer.css">
+    <link rel="stylesheet" href="../css/pages/auth.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <h2>📚 Booklio</h2>
+        </a>
+
+        <div class="nav-menu">
+            <a href="books.html" class="nav-link">Cărți</a>
+            <a href="sell.html" class="nav-link">Vinde</a>
+            <a href="login.html" class="nav-btn">Login</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Register Section -->
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Creează cont</h1>
+                <p>Alătură-te comunității Booklio</p>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="username">Nume utilizator *</label>
+                    <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            required
+                            placeholder="Alege un nume de utilizator"
+                            maxlength="30"
+                    >
+                    <span class="error-message" id="usernameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Adresă email *</label>
+                    <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            placeholder="Introdu adresa ta de email"
+                    >
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Parolă *</label>
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            placeholder="Alege o parolă sigură"
+                            minlength="6"
+                    >
+                    <span class="error-message" id="passwordError"></span>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar"></div>
+                        <span class="strength-text">Securitate parolă</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmă parola *</label>
+                    <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            required
+                            placeholder="Reintrodu parola"
+                    >
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                            required
+                    >
+                    <label for="terms">
+                        Sunt de acord cu
+                        <a href="terms.html" class="inline-link">Termenii și Condițiile</a>
+                        și
+                        <a href="privacy.html" class="inline-link">Politica de Confidențialitate</a>
+                    </label>
+                    <span class="error-message" id="termsError"></span>
+                </div>
+
+                <button type="submit" class="auth-btn" id="registerBtn">
+                    <span class="btn-text">Creează cont</span>
+                    <span class="btn-loading" style="display: none;">Se creează contul...</span>
+                </button>
+
+                <div class="auth-divider">
+                    <span>sau</span>
+                </div>
+
+                <div class="auth-footer">
+                    <p>Ai deja un cont? <a href="login.html" class="auth-link">Conectează-te aici</a></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="auth-features">
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Începe rapid</h3>
+                <p>Completează formularul și începe să explorezi imediat</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📧</div>
+                <h3>Confirmare email</h3>
+                <p>Primești un email de confirmare pentru securitatea contului</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Cont protejat</h3>
+                <p>Datele tale sunt securizate și protejate</p>
+            </div>
+
+            <div class="benefits-list">
+                <h4>Beneficii Booklio:</h4>
+                <ul>
+                    <li>✓ Vinde cărți rapid și sigur</li>
+                    <li>✓ Găsește comori literare</li>
+                    <li>✓ Portofel virtual integrat</li>
+                    <li>✓ Comunitate de iubitori de cărți</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Success Modal -->
+<div id="successModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>🎉 Cont creat cu succes!</h2>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Ți-am trimis un email de confirmare la <strong id="userEmail"></strong>.</p>
+            <p>Te rugăm să verifici căsuța de email și să accesezi linkul de confirmare pentru a activa contul.</p>
+            <div class="modal-actions">
+                <button class="btn-primary" id="goToLoginBtn">Mergi la Login</button>
+                <button class="btn-secondary" id="resendEmailBtn">Retrimite email</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Booklio</h3>
+                <p>Platforma ta pentru cărți second-hand</p>
+            </div>
+            <div class="footer-section">
+                <h4>Legături rapide</h4>
+                <a href="books.html">Toate cărțile</a>
+                <a href="sell.html">Vinde o carte</a>
+                <a href="login.html">Contul meu</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>booklio_info@gmail.com</p>
+                <p>+40 712 345 678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Booklio. Toate drepturile rezervate.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/services/api.service.js"></script>
+<script src="js/utils/storage.js"></script>
+<script src="js/utils/validation.js"></script>
+<script src="js/components/notification.js"></script>
+<script src="js/components/modal.js"></script>
+<script src="js/pages/register.js"></script>
+</body>
+</html>

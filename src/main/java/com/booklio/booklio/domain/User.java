@@ -15,95 +15,56 @@ import java.util.UUID;
 @Entity
 @Table(name = "users")
 public class User {
+    @Setter
+    @Getter
     @Id
     @GeneratedValue
     private UUID id;
+    @Setter
+    @Getter
     @Column(unique = true, nullable = false)
     private String username;
 
+    @Setter
+    @Getter
     @Column(unique = true, nullable = false)
     private String email;
 
+    @Setter
+    @Getter
     @Column(nullable = false)
     private String password;
 
+    @Setter
+    @Getter
     @Builder.Default
     @Column(nullable = false)
     private Integer balance = 0;
 
+    @Setter
+    @Getter
     @Builder.Default
     @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Book> booksForSale = new ArrayList<>();
 
+    @Setter
+    @Getter
     @Builder.Default
     @OneToMany(mappedBy = "buyer")
     private List<Order> ordersAsBuyer = new ArrayList<>();
 
+    @Setter
+    @Getter
     @Builder.Default
     @OneToMany(mappedBy = "seller")
     private List<Order> ordersAsSeller = new ArrayList<>();
 
-    public UUID getId() {
-        return id;
-    }
+    @Builder.Default
+    @Column(nullable = false)
+    private Boolean enabled = false; // becomes true after user validate email
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
+    @Builder.Default
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<EmailConfirmationToken> confirmationTokens = new ArrayList<>();
 
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public Integer getBalance() {
-        return balance;
-    }
-
-    public void setBalance(Integer balance) {
-        this.balance = balance;
-    }
-
-    public List<Book> getBooksForSale() {
-        return booksForSale;
-    }
-
-    public void setBooksForSale(List<Book> booksForSale) {
-        this.booksForSale = booksForSale;
-    }
-
-    public List<Order> getOrdersAsBuyer() {
-        return ordersAsBuyer;
-    }
-
-    public void setOrdersAsBuyer(List<Order> ordersAsBuyer) {
-        this.ordersAsBuyer = ordersAsBuyer;
-    }
-
-    public List<Order> getOrdersAsSeller() {
-        return ordersAsSeller;
-    }
-
-    public void setOrdersAsSeller(List<Order> ordersAsSeller) {
-        this.ordersAsSeller = ordersAsSeller;
-    }
 }

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: #6B8E23;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .content {
+            padding: 40px;
+        }
+        .button {
+            background: #6B8E23;
+            color: white;
+            padding: 14px 35px;
+            text-decoration: none;
+            border-radius: 8px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 20px 0;
+        }
+        .button:hover {
+            background: #556B2F;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .link-box {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            word-break: break-all;
+            font-size: 14px;
+            border-left: 4px solid #6B8E23;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📚 Booklio</h1>
+        <p style="margin: 10px 0 0 0; opacity: 0.9; font-size: 18px;">Confirmă contul tău</p>
+    </div>
+    <div class="content">
+        <p>Salut <strong>{{username}}</strong>,</p>
+        <p>Mulțumim că te-ai înregistrat pe Booklio! Pentru a-ți activa contul, te rugăm să confirmi adresa de email apăsând butonul de mai jos:</p>
+
+        <div style="text-align: center;">
+            <a href="{{confirmationLink}}" class="button">Confirmă Contul</a>
+        </div>
+
+        <p>Dacă butonul nu funcționează, copiază și lipește următorul link în browser:</p>
+        <div class="link-box">
+            <code>{{confirmationLink}}</code>
+        </div>
+
+        <p><strong>Important:</strong> Link-ul este valabil pentru 24 de ore.</p>
+        <p>Dacă nu ai creat tu acest cont, te rugăm să ignori acest email.</p>
+
+        <p>Cu drag,<br><strong>Echipa Booklio</strong></p>
+    </div>
+    <div class="footer">
+        <p>&copy; 2025 Booklio. Toate drepturile rezervate.</p>
+        <p><a href="{{frontendUrl}}" style="color: #6B8E23;">Visitează Booklio</a></p>
+    </div>
+</div>
+</body>
+</html>
